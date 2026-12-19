@@ -1,226 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Baunii</title>
-  <style>
-    :root{--bg1:#fff3ec;--bg2:#ffe1d6;--card:#fff;--ink:#231918;--muted:#6c5855;--accent:#e84a5f;--accent2:#ff9a3c;--shadow:0 14px 36px rgba(35,25,24,.14)}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;min-height:100dvh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:radial-gradient(circle at top,var(--bg1),var(--bg2));display:flex;flex-direction:column;overflow:hidden}
-    .topbar{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:8px}
-    .icon-btn{border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.1);cursor:pointer}
-    .dock-strip{position:fixed;top:0;left:0;right:0;z-index:30;padding:14px 14px 10px;background:rgba(255,243,236,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(35,25,24,.08);display:none;justify-content:center;gap:8px}
-    .dock-strip.active{display:flex}
-    .dock-thumb{width:64px;height:64px;border-radius:14px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.14);transform:translateY(-90px) scale(.7);opacity:0;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease;background:#ffd6c9;flex:0 0 auto}
-    .dock-strip.docked .dock-thumb{transform:translateY(0) scale(1);opacity:1}
-    .dock-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
-    .screen.active{display:flex}
-    .screen.show{opacity:1;transform:translateY(0)}
-    .screen.with-dock{padding-top:96px}
-    .card{width:100%;max-width:420px;background:var(--card);border-radius:26px;padding:28px 22px;box-shadow:var(--shadow)}
-    h1{margin:0 0 12px;font-size:clamp(1.5rem,5vw,2rem);line-height:1.2}
-    p{margin:0 0 20px;font-size:1.05rem;line-height:1.5;color:var(--muted)}
-    .message-big{color:var(--ink);font-size:1.2rem;font-weight:600}
-    .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-    .btn{border:0;border-radius:999px;padding:14px 24px;font-size:1rem;font-weight:700;cursor:pointer;transition:transform .15s ease}
-    .btn:active{transform:scale(.96)}
-    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 22px rgba(232,74,95,.32)}
-    .btn-secondary{background:#f1e6e3;color:var(--ink)}
-    .balloon-stage{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-    .balloon{position:absolute;bottom:-220px;width:112px;display:flex;flex-direction:column;align-items:center;animation:riseUp 3.2s cubic-bezier(.2,.85,.3,1) forwards}
-    .balloon-bubble{width:104px;height:122px;border-radius:50% 50% 46% 46%;padding:8px;background:var(--b-color,#ff6b81);box-shadow:inset -8px -10px 18px rgba(0,0,0,.14),0 12px 24px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .balloon-bubble img{width:100%;height:100%;object-fit:cover;border-radius:46%}
-    .balloon-string{width:2px;height:54px;background:rgba(35,25,24,.25)}
-    @keyframes riseUp{0%{transform:translateY(0) rotate(-4deg);opacity:.95}70%{transform:translateY(-76vh) rotate(4deg);opacity:1}100%{transform:translateY(-96vh) scale(.72);opacity:0}}
-    .gift-photo{width:100%;max-height:290px;object-fit:cover;border-radius:18px;margin-bottom:16px;box-shadow:0 10px 24px rgba(0,0,0,.14)}
-    .feedback{margin-top:14px;min-height:28px;font-weight:700;font-size:1.05rem;color:var(--accent)}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Baunii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff3ec;--bg2:#ffe1d6;--ink:#231918;--muted:#6c5855;--accent:#e84a5f;--accent2:#ff9a3c;--shadow:0 14px 36px rgba(35,25,24,.14)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at top,var(--bg1),var(--bg2));overflow:hidden}
+h1,.message-big{font-family:Fraunces,Georgia,serif}
+
+/* ambient background */
+#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:drift var(--t) ease-in-out infinite alternate}
+.fl{position:absolute;bottom:-30px;animation:floatUp var(--t) linear infinite;opacity:0}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(24px,-40px)}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+
+.topbar{position:fixed;bottom:14px;right:12px;z-index:50}
+.icon-btn{border:0;border-radius:999px;padding:9px 15px;font:700 13px Nunito,sans-serif;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.12);cursor:pointer}
+
+.dock-strip{position:fixed;top:0;left:0;right:0;z-index:30;padding:14px 14px 10px;background:rgba(255,243,236,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(35,25,24,.08);display:none;justify-content:center;gap:10px}
+.dock-strip.active{display:flex}
+.dock-thumb{width:64px;height:64px;border-radius:14px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.14);transform:translateY(-120px) scale(.6) rotate(-12deg);opacity:0;
+  transition:transform .9s cubic-bezier(.34,1.45,.5,1),opacity .5s ease;background:#ffd6c9;flex:0 0 auto}
+.dock-strip.docked .dock-thumb{transform:none;opacity:1}
+.dock-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;z-index:5}
+.screen.active{display:flex}.screen.show{opacity:1;transform:none}.screen.with-dock{padding-top:100px}
+.card{width:100%;max-width:420px;background:#fff;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow)}
+h1{margin:0 0 12px;font-size:clamp(1.5rem,5vw,2rem);line-height:1.2}
+p{margin:0 0 20px;font-size:1.05rem;line-height:1.5;color:var(--muted)}
+.message-big{color:var(--ink);font-size:1.25rem;font-weight:600}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 24px;font:700 1rem Nunito,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 22px rgba(232,74,95,.32)}
+.btn-secondary{background:#f1e6e3;color:var(--ink)}
+
+/* balloons */
+.balloon-stage{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.balloon{position:absolute;bottom:-300px;width:var(--w);opacity:0;
+  animation:rise var(--dur) cubic-bezier(.4,.05,.5,1) var(--delay) both}
+@keyframes rise{0%{transform:translateY(0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateY(-128vh);opacity:0}}
+.sway{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;animation:sway var(--sw) ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-14px) rotate(-4deg)}to{transform:translateX(14px) rotate(4deg)}}
+.bubble{position:relative;width:var(--w);height:calc(var(--w)*1.2);border-radius:50% 50% 48% 48%/55% 55% 45% 45%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.7),rgba(255,255,255,0) 32%),radial-gradient(circle at 70% 80%,rgba(0,0,0,.18),transparent 55%),var(--c);
+  box-shadow:inset -8px -10px 18px rgba(0,0,0,.12),0 14px 26px rgba(0,0,0,.14)}
+.bubble:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom:11px solid var(--c);border-top:0;filter:brightness(.9)}
+.ph{width:68%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.92);box-shadow:0 4px 10px rgba(0,0,0,.18);background:#ffd6c9}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.string{width:16px;height:70px;margin-top:2px}
+.gift-photo{width:100%;max-height:290px;object-fit:cover;border-radius:18px;margin-bottom:16px;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.feedback{margin-top:14px;min-height:28px;font-weight:700;font-size:1.05rem;color:var(--accent)}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){#ambient{display:none}.dock-thumb{transition:opacity .3s}}
+</style>
 </head>
 <body>
-  <div class="topbar"><button class="icon-btn" id="musicBtn" type="button">Music: Off</button></div>
-  <div class="dock-strip" id="dockStrip" aria-hidden="true"></div>
-  <div class="balloon-stage" id="balloonStage" aria-hidden="true"></div>
+<div id="ambient" aria-hidden="true"></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+<div class="topbar"><button class="icon-btn" id="musicBtn" type="button">Music: Off</button></div>
+<div class="dock-strip" id="dockStrip" aria-hidden="true"></div>
+<div class="balloon-stage" id="balloonStage" aria-hidden="true"></div>
 
-  <section class="screen active show" id="step1">
-    <div class="card">
-      <h1>Happy Birthday sis, ready to go?</h1>
-      <p>Tap below to start your surprise.</p>
-      <button class="btn btn-primary" id="startBtn" type="button">Let's Go</button>
-    </div>
-  </section>
+<section class="screen active show" id="step1"><div class="card">
+  <h1>Happy Birthday sis, ready to go?</h1><p>Tap below to start your surprise.</p>
+  <button class="btn btn-primary" id="startBtn" type="button">Let's Go</button></div></section>
 
-  <section class="screen" id="step2">
-    <div class="card">
-      <h1>Incoming balloons...</h1>
-      <p>Catching your memories before they dock up top.</p>
-    </div>
-  </section>
+<section class="screen" id="step2"><div class="card">
+  <h1>Incoming balloons...</h1><p>Sending your memories up to the sky.</p></div></section>
 
-  <section class="screen with-dock" id="step3">
-    <div class="card">
-      <p class="message-big" id="birthdayText"></p>
-      <button class="btn btn-primary" id="toGiftPromptBtn" type="button" style="display:none;">Ready for your birthday gift?</button>
-    </div>
-  </section>
+<section class="screen with-dock" id="step3"><div class="card">
+  <p class="message-big" id="birthdayText"></p>
+  <button class="btn btn-primary" id="toGiftPromptBtn" type="button" style="display:none">Ready for your birthday gift?</button></div></section>
 
-  <section class="screen with-dock" id="step4">
-    <div class="card">
-      <h1>Ready for your birthday gift?</h1>
-      <p>One tap to open your grand prize.</p>
-      <button class="btn btn-primary" id="openGiftBtn" type="button">Open Gift</button>
-    </div>
-  </section>
+<section class="screen with-dock" id="step4"><div class="card">
+  <h1>Ready for your birthday gift?</h1><p>One tap to open your grand prize.</p>
+  <button class="btn btn-primary" id="openGiftBtn" type="button">Open Gift</button></div></section>
 
-  <section class="screen with-dock" id="step5">
-    <div class="card">
-      <img class="gift-photo" id="giftPhoto" alt="Best gift photo" />
-      <p class="message-big" id="giftText"></p>
-      <hr style="border:0;border-top:1px solid #efe3e0;margin:18px 0;" />
-      <p class="message-big" style="margin-bottom:14px;">Am I the best brother?</p>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="yesBtn" type="button">Yes</button>
-        <button class="btn btn-secondary" id="noBtn" type="button">No</button>
-      </div>
-      <div class="feedback" id="brotherFeedback"></div>
-    </div>
-  </section>
+<section class="screen with-dock" id="step5"><div class="card">
+  <img class="gift-photo" id="giftPhoto" alt="Best gift photo" />
+  <p class="message-big" id="giftText"></p>
+  <hr style="border:0;border-top:1px solid #efe3e0;margin:18px 0" />
+  <p class="message-big" style="margin-bottom:14px">Am I the best brother?</p>
+  <div class="btn-row"><button class="btn btn-primary" id="yesBtn" type="button">Yes</button>
+  <button class="btn btn-secondary" id="noBtn" type="button">No</button></div>
+  <div class="feedback" id="brotherFeedback"></div></div></section>
 
-  <script>
-    /* ===== EDIT HERE: photos must sit next to index.html, exact lowercase names ===== */
-    const CONFIG = {
-      step3Message: "Happiest birthday Baunii. May this be filled with happiness for you.",
-      step5Message: "you have me that's the best gift already dumbass",
-      giftPhoto: "gift.jpg",
-      stripPhotos: ["p1.jpg", "p2.jpg", "p3.jpg", "p4.jpg"]
-    };
-    /* ================================================================================ */
+<script>
+/* ===== EDIT HERE: photos sit next to index.html. Extension is auto-detected ===== */
+const CONFIG = {
+  step3Message: "Happiest birthday Baunii. May this be filled with happiness for you.",
+  step5Message: "you have me that's the best gift already dumbass",
+  giftPhoto: "gift.jpg",
+  stripPhotos: ["p1.jpg","p2.jpg","p3.jpg","p4.jpg"]
+};
+/* ================================================================================ */
+const COLORS=["#ff6b81","#ffa94d","#4dabf7","#b197fc","#51cf66","#ffd43b"];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
 
-    const balloonColors = ["#ff6b81", "#ffa94d", "#4dabf7", "#b197fc"];
+/* photo loader: tries other extensions/cases if the first fails */
+const EXTS=["jpg","jpeg","png","webp","JPG","JPEG","PNG","WEBP"];
+function setImg(img,name){
+  const base=name.replace(/\.[^.\/]+$/,""); let i=0;
+  const first=name.match(/\.([^.\/]+)$/);
+  const list=first?[first[1],...EXTS.filter(e=>e!==first[1])]:EXTS;
+  img.onerror=()=>{i++; if(i<list.length) img.src=base+"."+list[i]; else img.style.visibility="hidden"};
+  img.src=base+"."+list[0];
+  return img;
+}
+function makeImg(name,alt){const im=document.createElement("img");im.alt=alt;return setImg(im,name)}
 
-    // Photo that never breaks the page: hides itself if the file is missing
-    function safeImg(src, alt) {
-      const img = document.createElement("img");
-      img.alt = alt;
-      img.onerror = () => { img.style.visibility = "hidden"; };
-      img.src = src;
-      return img;
-    }
+/* ambient bokeh + floating hearts/sparkles */
+(function(){
+  if(reduce)return; const a=$("ambient");
+  for(let i=0;i<7;i++){const b=document.createElement("div");b.className="bokeh";const s=60+Math.random()*120;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*95}%;top:${Math.random()*90}%;background:${COLORS[i%COLORS.length]};--t:${6+Math.random()*6}s`;a.appendChild(b)}
+  const sym=["♥","✦","♥","✧"];
+  for(let i=0;i<12;i++){const f=document.createElement("span");f.className="fl";f.textContent=sym[i%4];
+    f.style.cssText=`left:${Math.random()*96}%;font-size:${12+Math.random()*14}px;color:${COLORS[i%COLORS.length]};--t:${10+Math.random()*10}s;animation-delay:${-Math.random()*14}s`;a.appendChild(f)}
+})();
 
-    let audioCtx = null, musicPlaying = false, musicTimer = null;
-    const melody = [
-      [261.63,.35],[261.63,.25],[293.66,.6],[261.63,.6],[349.23,.6],[329.63,1.1],
-      [261.63,.35],[261.63,.25],[293.66,.6],[261.63,.6],[392.00,.6],[349.23,1.1],
-      [261.63,.35],[261.63,.25],[523.25,.6],[440.00,.6],[349.23,.6],[329.63,.6],[293.66,1.1],
-      [466.16,.35],[466.16,.25],[440.00,.6],[349.23,.6],[392.00,.6],[349.23,1.3]
-    ];
+/* confetti */
+const cv=$("cf"),cx=cv.getContext("2d");let P=[],run=false;
+function fit(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+fit();addEventListener("resize",fit);
+function burst(x,y,n=100){
+  n=reduce?20:n;
+  for(let i=0;i<n;i++)P.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*12-2,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:COLORS[i%COLORS.length],o:i%3==0});
+  if(!run){run=true;requestAnimationFrame(tick)}
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.y<innerHeight+20);
+  for(const p of P){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+    if(p.o){cx.beginPath();cx.arc(0,0,p.s/2,0,7);cx.fill()}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}
+}
 
-    function playMelodyLoop() {
-      if (!musicPlaying || !audioCtx) return;
-      let offset = audioCtx.currentTime + 0.05, totalSec = 0;
-      melody.forEach(([freq, dur]) => {
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, offset);
-        gain.gain.setValueAtTime(0.001, offset);
-        gain.gain.exponentialRampToValueAtTime(0.12, offset + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, offset + dur * 0.92);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(offset); osc.stop(offset + dur);
-        offset += dur; totalSec += dur;
-      });
-      musicTimer = setTimeout(playMelodyLoop, totalSec * 1000 + 400);
-    }
+/* music */
+let audioCtx=null,musicPlaying=false,musicTimer=null;
+const melody=[[261.63,.35],[261.63,.25],[293.66,.6],[261.63,.6],[349.23,.6],[329.63,1.1],[261.63,.35],[261.63,.25],[293.66,.6],[261.63,.6],[392,.6],[349.23,1.1],[261.63,.35],[261.63,.25],[523.25,.6],[440,.6],[349.23,.6],[329.63,.6],[293.66,1.1],[466.16,.35],[466.16,.25],[440,.6],[349.23,.6],[392,.6],[349.23,1.3]];
+function playLoop(){
+  if(!musicPlaying||!audioCtx)return; let t=audioCtx.currentTime+.05,tot=0;
+  melody.forEach(([f,d])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*.92);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d);t+=d;tot+=d});
+  musicTimer=setTimeout(playLoop,tot*1000+400);
+}
+function toggleMusic(force=false){
+  try{
+    if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)()}
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    if(force&&musicPlaying)return; musicPlaying=force?true:!musicPlaying;
+    const b=$("musicBtn");
+    if(musicPlaying){b.textContent="Music: On";playLoop()}else{b.textContent="Music: Off";clearTimeout(musicTimer)}
+  }catch(e){}
+}
+$("musicBtn").addEventListener("click",()=>toggleMusic(false));
 
-    function toggleMusic(forceOn = false) {
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        if (forceOn && musicPlaying) return;
-        musicPlaying = forceOn ? true : !musicPlaying;
-        const btn = document.getElementById("musicBtn");
-        if (musicPlaying) { btn.textContent = "Music: On"; playMelodyLoop(); }
-        else { btn.textContent = "Music: Off"; clearTimeout(musicTimer); }
-      } catch (e) {}
-    }
-    document.getElementById("musicBtn").addEventListener("click", () => toggleMusic(false));
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show","active"));
+  const n=$(id);n.classList.add("active");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add("show")));
+}
 
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("show", "active"));
-      const next = document.getElementById(id);
-      next.classList.add("active");
-      requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add("show")));
-    }
+function buildDock(){
+  const s=$("dockStrip");s.innerHTML="";
+  CONFIG.stripPhotos.forEach((src,i)=>{
+    const b=document.createElement("div");b.className="dock-thumb";b.style.transitionDelay=(i*.18)+"s";
+    b.appendChild(makeImg(src,"Memory photo"));s.appendChild(b);
+  });
+}
 
-    function buildDockStrip() {
-      const strip = document.getElementById("dockStrip");
-      strip.innerHTML = "";
-      CONFIG.stripPhotos.forEach(src => {
-        const box = document.createElement("div");
-        box.className = "dock-thumb";
-        box.appendChild(safeImg(src, "Memory photo"));
-        strip.appendChild(box);
-      });
-    }
+function balloon(opts){
+  const el=document.createElement("div");el.className="balloon";
+  el.style.cssText=`left:${opts.left}%;--w:${opts.w}px;--dur:${opts.dur}s;--delay:${opts.delay}s;--sw:${opts.sw}s`;
+  const sw=document.createElement("div");sw.className="sway";
+  const bub=document.createElement("div");bub.className="bubble";bub.style.setProperty("--c",opts.c);
+  if(opts.photo){const ph=document.createElement("div");ph.className="ph";ph.appendChild(makeImg(opts.photo,"Balloon photo"));bub.appendChild(ph)}
+  sw.appendChild(bub);
+  sw.insertAdjacentHTML("beforeend",`<svg class="string" viewBox="0 0 16 70"><path d="M8 0 C2 14 14 26 8 40 S2 62 8 70" fill="none" stroke="rgba(35,25,24,.35)" stroke-width="1.6"/></svg>`);
+  el.appendChild(sw);return el;
+}
 
-    function launchBalloonsThenDock() {
-      const stage = document.getElementById("balloonStage");
-      stage.innerHTML = "";
-      buildDockStrip();
+function launch(){
+  const stage=$("balloonStage");stage.innerHTML="";buildDock();
+  if(!reduce){
+    /* small plain balloons floating around */
+    for(let i=0;i<9;i++)stage.appendChild(balloon({left:3+Math.random()*88,w:46+Math.random()*34,dur:6.5+Math.random()*3,delay:Math.random()*2.2,sw:2.4+Math.random()*2,c:COLORS[i%COLORS.length]}));
+    /* big photo balloons */
+    CONFIG.stripPhotos.forEach((src,i)=>stage.appendChild(balloon({left:4+i*23,w:104,dur:8.2,delay:.3+i*.5,sw:3+i*.4,c:COLORS[i%COLORS.length],photo:src})));
+  }
+  setTimeout(()=>{
+    stage.innerHTML="";
+    burst(innerWidth*.3,innerHeight*.35);burst(innerWidth*.7,innerHeight*.3);
+    const s=$("dockStrip");s.classList.add("active");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("docked")));
+    showScreen("step3");
+    $("birthdayText").textContent=CONFIG.step3Message;
+    const nb=$("toGiftPromptBtn");nb.style.display="none";setTimeout(()=>nb.style.display="inline-block",1200);
+  },reduce?600:9000);
+}
 
-      CONFIG.stripPhotos.forEach((src, i) => {
-        const b = document.createElement("div");
-        b.className = "balloon";
-        b.style.left = `${8 + i * 22}%`;
-        b.style.animationDelay = `${i * 0.22}s`;
-        b.style.setProperty("--b-color", balloonColors[i % balloonColors.length]);
-        const bubble = document.createElement("div");
-        bubble.className = "balloon-bubble";
-        bubble.appendChild(safeImg(src, "Balloon photo"));
-        const string = document.createElement("div");
-        string.className = "balloon-string";
-        b.appendChild(bubble); b.appendChild(string);
-        stage.appendChild(b);
-      });
-
-      setTimeout(() => {
-        stage.innerHTML = "";
-        const strip = document.getElementById("dockStrip");
-        strip.classList.add("active");
-        requestAnimationFrame(() => strip.classList.add("docked"));
-        showScreen("step3");
-        document.getElementById("birthdayText").textContent = CONFIG.step3Message;
-        const nextBtn = document.getElementById("toGiftPromptBtn");
-        nextBtn.style.display = "none";
-        setTimeout(() => { nextBtn.style.display = "inline-block"; }, 900);
-      }, 2400);
-    }
-
-    document.getElementById("startBtn").addEventListener("click", () => {
-      toggleMusic(true);
-      showScreen("step2");
-      launchBalloonsThenDock();
-    });
-    document.getElementById("toGiftPromptBtn").addEventListener("click", () => showScreen("step4"));
-    document.getElementById("openGiftBtn").addEventListener("click", () => {
-      const g = document.getElementById("giftPhoto");
-      g.onerror = () => { g.style.display = "none"; };
-      g.src = CONFIG.giftPhoto;
-      document.getElementById("giftText").textContent = CONFIG.step5Message;
-      showScreen("step5");
-    });
-
-    let noClicks = 0;
-    const feedback = document.getElementById("brotherFeedback");
-    document.getElementById("yesBtn").addEventListener("click", () => { feedback.textContent = "I already knew, thanks"; });
-    document.getElementById("noBtn").addEventListener("click", () => {
-      noClicks += 1;
-      feedback.textContent = noClicks === 1 ? "Think again" : `Think again (attempt #${noClicks})`;
-    });
-  </script>
+$("startBtn").addEventListener("click",()=>{toggleMusic(true);showScreen("step2");launch()});
+$("toGiftPromptBtn").addEventListener("click",()=>showScreen("step4"));
+$("openGiftBtn").addEventListener("click",()=>{
+  setImg($("giftPhoto"),CONFIG.giftPhoto);
+  $("giftText").textContent=CONFIG.step5Message;showScreen("step5");burst(innerWidth/2,innerHeight*.4,80);
+});
+let no=0;const fb=$("brotherFeedback");
+$("yesBtn").addEventListener("click",()=>{fb.textContent="I already knew, thanks";burst(innerWidth/2,innerHeight*.7,60)});
+$("noBtn").addEventListener("click",()=>{no++;fb.textContent=no===1?"Think again":`Think again (attempt #${no})`});
+</script>
 </body>
 </html>
